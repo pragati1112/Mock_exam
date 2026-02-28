@@ -1,0 +1,25 @@
+<h2>Dashboard</h2>
+<a href="/add">Add Manager</a>
+<br /><br />
+
+<table border="1">
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Salary</th>
+    <th>Designation</th>
+    <th>Action</th>
+  </tr>
+
+  <% managers.forEach(m => { %>
+  <tr>
+    <td><%= m.name %></td>
+    <td><%= m.email %></td>
+    <td><%= m.salary %></td>
+    <td><%= m.designation %></td>
+    <td>
+      <a href="/manager/delete/<%= m._id %>">Delete</a>
+    </td>
+  </tr>
+  <% }) %>
+</table>

@@ -1,0 +1,25 @@
+const express = require("express");
+const Manager = require("../models/Manager");
+const auth = require("../middleware/auth");
+
+const router = express.Router();
+
+// Add Manager
+router.post("/add", auth, async (req, res) => {
+  const manager = new Manager({
+    ...req.body,
+    created_date: new Date().toISOString(),
+    updated_date: new Date().toISOString(),
+  });
+
+  await manager.save();
+  res.redirect("/dashboard");
+});
+
+// Delete
+router.get("/delete/:id", auth, async (req, res) => {
+  await Manager.findByIdAndDelete(req.params.id);
+  res.redirect("/dashboard");
+});
+
+module.exports = router;
